@@ -7,9 +7,9 @@
     <meta name="theme-color" content="#090b10">
     <title>CAR GAME</title>
 
-    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/style.css?v=4">
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <script src="./js/app.js?v=3" defer></script>
+    <script src="./js/app.js?v=4" defer></script>
 </head>
 <body>
 
@@ -28,102 +28,109 @@
             <span>💵</span>
             <div>
                 <small>موجودی شما</small>
-                <strong id="wallet-balance">$ 0</strong>
+                <strong>$ 0</strong>
             </div>
         </div>
     </header>
 
     <main>
-        <section id="home-page">
+
+        <section id="home-page" class="page">
 
             <section class="hero">
-                <div class="hero-content">
-                    <span class="eyebrow">WELCOME TO CAR GAME</span>
-                    <h1>دنیای خرید و فروش<br>خودرو منتظر توست.</h1>
-                    <p>خودروهای خاص پیدا کن، معامله کن و امپراتوری خودت رو بساز.</p>
-                    <button class="primary-button" data-page="market">
-                        ورود به بازار ←
-                    </button>
-                </div>
-                <div class="hero-decoration">CG</div>
+                <span class="eyebrow">WELCOME TO CAR GAME</span>
+                <h1>دنیای خرید و فروش<br>خودرو منتظر توست.</h1>
+                <p>خودروهای خاص پیدا کن، معامله کن و امپراتوری خودت رو بساز.</p>
+                <button class="primary-button" data-page="market">
+                    ورود به بازار ←
+                </button>
             </section>
 
-            <section class="section-heading">
-                <div>
-                    <small>YOUR WORLD</small>
-                    <h2>دسترسی سریع</h2>
-                </div>
-            </section>
+            <div class="section-heading">
+                <small>YOUR WORLD</small>
+                <h2>دسترسی سریع</h2>
+            </div>
 
-            <section class="menu-grid">
+            <div class="menu-grid">
+
                 <button class="menu-card" data-page="garage">
-                    <span class="menu-icon">🚘</span>
+                    <span>🚘</span>
                     <strong>گاراژ من</strong>
                     <small>خودروهای من</small>
                 </button>
 
                 <button class="menu-card" data-page="market">
-                    <span class="menu-icon">🌐</span>
+                    <span>🌐</span>
                     <strong>بازار خودرو</strong>
                     <small>خرید و فروش</small>
                 </button>
 
                 <button class="menu-card" data-page="showroom">
-                    <span class="menu-icon">🏢</span>
+                    <span>🏢</span>
                     <strong>نمایشگاه من</strong>
                     <small>مدیریت نمایشگاه</small>
                 </button>
 
                 <button class="menu-card" data-page="auction">
-                    <span class="menu-icon">🔨</span>
+                    <span>🔨</span>
                     <strong>مزایده</strong>
                     <small>پیشنهاد قیمت</small>
                 </button>
 
                 <button class="menu-card" data-page="profile">
-                    <span class="menu-icon">👤</span>
+                    <span>👤</span>
                     <strong>پروفایل</strong>
                     <small>حساب کاربری</small>
                 </button>
 
                 <button class="menu-card" data-page="bank">
-                    <span class="menu-icon">🏦</span>
+                    <span>🏦</span>
                     <strong>بانک</strong>
                     <small>مدیریت دارایی</small>
                 </button>
-            </section>
+
+            </div>
         </section>
 
-        <section id="sub-page" hidden>
-            <button id="back-button" class="back-button">← بازگشت</button>
+        <section id="market-page" class="page" hidden>
 
-            <div id="market-page" hidden>
-                <div class="market-heading">
-                    <small>GLOBAL AUTOMOTIVE MARKET</small>
-                    <h1>بازار خودرو</h1>
-                    <p>خودروی موردنظرت رو پیدا کن.</p>
-                </div>
+            <button class="back-button" data-back>← بازگشت</button>
 
-                <div class="market-toolbar">
-                    <input id="car-search" type="search" placeholder="جستجوی برند یا مدل خودرو...">
-                    <select id="car-filter">
-                        <option value="all">همه خودروها</option>
-                        <option value="luxury">لوکس</option>
-                        <option value="sport">اسپرت</option>
-                        <option value="suv">شاسی‌بلند</option>
-                    </select>
-                </div>
-
-                <div id="market-list" class="market-grid"></div>
+            <div class="market-heading">
+                <small>GLOBAL AUTOMOTIVE MARKET</small>
+                <h1>بازار خودرو</h1>
+                <p>خودروی موردنظرت رو پیدا کن.</p>
             </div>
 
-            <div id="normal-page" class="page-panel">
-                <div class="page-icon">🚘</div>
-                <h1 id="page-title"></h1>
-                <p id="page-description"></p>
+            <div class="market-toolbar">
+                <input id="car-search" type="search"
+                    placeholder="جستجوی برند یا مدل خودرو...">
+
+                <select id="car-filter">
+                    <option value="all">همه خودروها</option>
+                    <option value="luxury">لوکس</option>
+                    <option value="sport">اسپرت</option>
+                    <option value="suv">شاسی‌بلند</option>
+                </select>
+            </div>
+
+            <div id="market-list" class="market-grid"></div>
+
+        </section>
+
+        <section id="other-page" class="page" hidden>
+
+            <button class="back-button" data-back>← بازگشت</button>
+
+            <div class="page-panel">
+                <div id="other-icon" class="page-icon">🚘</div>
+                <h1 id="other-title"></h1>
+                <p id="other-description"></p>
                 <div class="coming-soon">این بخش در حال توسعه است.</div>
             </div>
+
         </section>
+
     </main>
 
     <footer>
