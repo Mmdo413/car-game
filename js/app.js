@@ -8,13 +8,63 @@ if (tg) {
     tg.expand();
 }
 
+// اطلاعات خودروها
+// بعداً آدرس عکس واقعی هر خودرو را در فیلد image قرار می‌دهیم.
 const cars = [
-    { brand: "Toyota", name: "Land Cruiser 300", year: 2026, category: "suv", price: 180000, icon: "🚙" },
-    { brand: "Mercedes-Benz", name: "S-Class", year: 2025, category: "luxury", price: 150000, icon: "🚘" },
-    { brand: "Nissan", name: "Patrol", year: 2026, category: "suv", price: 130000, icon: "🚙" },
-    { brand: "Porsche", name: "911 Carrera", year: 2025, category: "sport", price: 140000, icon: "🏎️" },
-    { brand: "BMW", name: "M5", year: 2025, category: "sport", price: 125000, icon: "🏎️" },
-    { brand: "Cadillac", name: "Escalade", year: 2026, category: "luxury", price: 160000, icon: "🚙" }
+    {
+        brand: "Toyota",
+        name: "Land Cruiser 300",
+        year: 2026,
+        category: "suv",
+        price: 180000,
+        icon: "🚙",
+        image: ""
+    },
+    {
+        brand: "Mercedes-Benz",
+        name: "S-Class",
+        year: 2025,
+        category: "luxury",
+        price: 150000,
+        icon: "🚘",
+        image: ""
+    },
+    {
+        brand: "Nissan",
+        name: "Patrol",
+        year: 2026,
+        category: "suv",
+        price: 130000,
+        icon: "🚙",
+        image: ""
+    },
+    {
+        brand: "Porsche",
+        name: "911 Carrera",
+        year: 2025,
+        category: "sport",
+        price: 140000,
+        icon: "🏎️",
+        image: ""
+    },
+    {
+        brand: "BMW",
+        name: "M5",
+        year: 2025,
+        category: "sport",
+        price: 125000,
+        icon: "🏎️",
+        image: ""
+    },
+    {
+        brand: "Cadillac",
+        name: "Escalade",
+        year: 2026,
+        category: "luxury",
+        price: 160000,
+        icon: "🚙",
+        image: ""
+    }
 ];
 
 const pages = {
@@ -75,32 +125,60 @@ function renderCars() {
     });
 
     $("market-list").innerHTML = filtered.length
-        ? filtered.map(car => `
-            <article class="car-card">
-                <div class="car-image">${car.icon}</div>
-                <div class="car-info">
-                    <span class="car-brand">${car.brand}</span>
-                    <h3>${car.name}</h3>
-                    <span class="car-year">مدل ${car.year}</span>
-                    <strong class="car-price">
-                        $ ${car.price.toLocaleString("en-US")}
-                    </strong>
-                    <button class="car-button" data-car-index="${cars.indexOf(car)}">
-                        مشاهده خودرو
-                    </button>
-                </div>
-            </article>
-        `).join("")
+        ? filtered.map(car => {
+            const index = cars.indexOf(car);
+
+            const imageContent = car.image
+                ? `<img
+                    src="${car.image}"
+                    alt="${car.brand} ${car.name}"
+                    loading="lazy"
+                    onerror="this.style.display='none';this.nextElementSibling.hidden=false;"
+                >
+                <span hidden>${car.icon}</span>`
+                : `<span>${car.icon}</span>`;
+
+            return `
+                <article class="car-card">
+                    <div class="car-image">
+                        ${imageContent}
+                    </div>
+
+                    <div class="car-info">
+                        <span class="car-brand">${car.brand}</span>
+
+                        <h3>${car.name}</h3>
+
+                        <span class="car-year">
+                            مدل ${car.year}
+                        </span>
+
+                        <strong class="car-price">
+                            $ ${car.price.toLocaleString("en-US")}
+                        </strong>
+
+                        <button
+                            class="car-button"
+                            data-car-index="${index}"
+                        >
+                            مشاهده خودرو
+                        </button>
+                    </div>
+                </article>
+            `;
+        }).join("")
         : '<div class="empty-market">خودرویی پیدا نشد.</div>';
 }
 
 function showCarDetails(index) {
     const car = cars[index];
+
     if (!car) return;
 
     alert(
         `${car.brand} ${car.name}\n` +
         `مدل: ${car.year}\n` +
+        `دسته‌بندی: ${car.category}\n` +
         `قیمت نمایشی: $${car.price.toLocaleString("en-US")}\n\n` +
         "این خودرو فعلاً نمونه آزمایشی است."
     );
