@@ -5,9 +5,22 @@
     box-sizing: border-box;
 }
 
+:root {
+    --bg: #090a0d;
+    --card: #15171c;
+    --card-light: #1d2027;
+    --gold: #d6b46a;
+    --gold-light: #f0d99b;
+    --text: #f5f5f5;
+    --muted: #92949d;
+    --border: rgba(214, 180, 106, 0.18);
+}
+
 body {
-    background: #101114;
-    color: #fff;
+    background:
+        radial-gradient(ellipse at top, #252019 0%, transparent 48%),
+        var(--bg);
+    color: var(--text);
     font-family: Arial, sans-serif;
     min-height: 100vh;
 }
@@ -16,62 +29,99 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 22px;
+    padding: 22px 20px;
+    max-width: 650px;
+    margin: auto;
 }
 
 .brand {
-    font-size: 23px;
+    font-size: 24px;
     font-weight: 900;
+    letter-spacing: 1.5px;
 }
 
 .brand span {
-    color: #a7a9b0;
+    color: var(--gold);
 }
 
 .wallet {
-    background: #202126;
-    border: 1px solid #34363c;
-    padding: 10px 15px;
-    border-radius: 12px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    padding: 11px 16px;
+    border-radius: 14px;
+    color: var(--gold-light);
+    font-size: 14px;
+    backdrop-filter: blur(12px);
 }
 
 main {
     padding: 15px 20px;
-    max-width: 600px;
+    max-width: 650px;
     margin: auto;
 }
 
 .welcome {
-    padding: 35px 20px;
-    background: linear-gradient(135deg, #24262d, #17181d);
-    border: 1px solid #34363c;
-    border-radius: 22px;
-    margin-bottom: 25px;
+    position: relative;
+    overflow: hidden;
+    padding: 38px 24px;
+    background: linear-gradient(135deg, #24231f, #15161a 75%);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    margin-bottom: 28px;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.25);
 }
 
-.welcome p, .subtitle {
-    color: #a7a9b0;
-    font-size: 14px;
+.welcome::after {
+    content: "MM";
+    position: absolute;
+    left: -8px;
+    bottom: -35px;
+    font-size: 120px;
+    font-weight: 900;
+    color: rgba(214,180,106,0.055);
+    pointer-events: none;
+}
+
+.welcome p {
+    color: var(--gold);
+    font-size: 13px;
+    margin-bottom: 14px;
 }
 
 .welcome h1 {
-    font-size: 29px;
-    margin: 14px 0;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
 }
 
 .menu {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 12px;
+    gap: 13px;
 }
 
 .menu button {
-    background: #202126;
-    border: 1px solid #34363c;
-    color: white;
-    padding: 24px 10px;
-    border-radius: 16px;
+    min-height: 105px;
+    background: linear-gradient(145deg, #202229, #15161b);
+    border: 1px solid rgba(255,255,255,0.07);
+    color: var(--text);
+    padding: 22px 10px;
+    border-radius: 19px;
     font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.menu button:active {
+    transform: scale(0.96);
+    border-color: var(--gold);
+    background: #29251d;
 }
 
 .menu button:last-child {
@@ -83,5 +133,16 @@ footer {
     color: #656770;
     font-size: 11px;
     margin-top: 40px;
-    padding: 15px;
+    padding: 20px;
+    letter-spacing: 1px;
+}
+
+@media (min-width: 500px) {
+    main {
+        padding-top: 25px;
+    }
+
+    .welcome {
+        padding: 48px 30px;
+    }
 }
