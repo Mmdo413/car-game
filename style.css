@@ -33,6 +33,7 @@ button, input {
 
 button {
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .app {
@@ -68,6 +69,7 @@ button {
     background: var(--glass);
     border: 1px solid var(--border);
     backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
 }
 
 .wallet span {
@@ -145,6 +147,7 @@ button {
     color: #b4b6bd;
     font-size: 12px;
     margin-top: 8px;
+    line-height: 2;
 }
 
 .gold-button {
@@ -156,6 +159,11 @@ button {
     background: linear-gradient(135deg, #f0d99b, #b99755);
     font-weight: 800;
     font-size: 12px;
+    box-shadow: 0 7px 22px rgba(215,185,120,.15);
+}
+
+.gold-button:active {
+    transform: scale(.96);
 }
 
 .car-art {
@@ -180,6 +188,7 @@ button {
     background: var(--glass);
     border: 1px solid var(--border);
     backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     text-align: center;
 }
 
@@ -227,6 +236,7 @@ button {
     background: linear-gradient(145deg, rgba(255,255,255,.085), rgba(255,255,255,.025));
     border: 1px solid var(--border);
     backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     text-align: right;
     display: flex;
     flex-direction: column;
@@ -255,67 +265,36 @@ button {
     font-size: 10px;
 }
 
-.arrow {
-    position: absolute;
-    left: 15px;
-    top: 15px;
+.page-header {
+    padding: 25px 5px 15px;
+}
+
+.page-header span {
     color: var(--gold);
-}
-
-.profile-card {
-    margin-top: 17px;
-    padding: 17px;
-    border-radius: 21px;
-    background: var(--glass);
-    border: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    gap: 13px;
-}
-
-.profile-avatar {
-    width: 48px;
-    height: 48px;
-    border-radius: 15px;
-    display: grid;
-    place-items: center;
-    background: rgba(215,185,120,.12);
-    font-size: 23px;
-}
-
-.profile-info {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    flex: 1;
-}
-
-.profile-info span,
-.profile-info small {
-    color: var(--muted);
     font-size: 10px;
+    letter-spacing: 2px;
 }
 
-.profile-info strong {
-    font-size: 13px;
+.page-header h1 {
+    font-size: 27px;
+    margin: 8px 0;
 }
 
-.profile-card button {
-    border: 1px solid var(--border);
-    background: rgba(255,255,255,.07);
-    border-radius: 12px;
-    padding: 10px 13px;
-    color: var(--gold);
+.page-header p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2;
 }
 
 .empty-state {
-    margin-top: 25px;
+    margin-top: 20px;
     padding: 45px 20px;
     text-align: center;
     border-radius: 25px;
     background: var(--glass);
     border: 1px solid var(--border);
     backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
 }
 
 .empty-state > div {
@@ -367,6 +346,7 @@ button {
     background: rgba(22,24,31,.88);
     border: 1px solid rgba(255,255,255,.13);
     backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
     z-index: 20;
 }
 
@@ -411,5 +391,9 @@ footer {
 
     .feature-card {
         padding: 14px;
+    }
+
+    .bottom-nav button {
+        min-width: 48px;
     }
 }
