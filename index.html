@@ -4,200 +4,147 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#090b10">
+
+    <meta name="theme-color" content="#090909">
     <title>CAR GAME</title>
 
-    <link rel="stylesheet" href="style.css?v=30">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css?v=31">
+
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="app.js?v=31" defer></script>
 </head>
+
 <body>
 
-<div class="app">
+<div class="app-container">
 
-    <header class="topbar">
-        <div class="brand">CAR<span>GAME</span></div>
+    <header class="top-header">
+        <div class="brand">
+            <span class="brand-icon">🏎️</span>
+            <div>
+                <h1>CAR GAME</h1>
+                <small>دنیای خرید و فروش خودرو</small>
+            </div>
+        </div>
+
         <div class="wallet">
             <span>موجودی</span>
-            <strong>$ 0</strong>
+            <strong>$ 100,000</strong>
         </div>
     </header>
 
     <main>
 
-        <section class="page active" id="home">
-            <div class="hero">
-                <div class="hero-glow"></div>
-                <div class="hero-content">
-                    <span class="tag">دنیای خرید و فروش خودرو</span>
-                    <h1>فرمان بازار<br>دست توئه!</h1>
-                    <p>ماشین بخر، معامله کن و امپراتوری خودت رو بساز.</p>
-                    <button class="gold-button" data-page="market">
-                        ورود به بازار ←
-                    </button>
-                </div>
-                <div class="car-art">🏎️</div>
+        <section id="home" class="page active">
+            <div class="welcome-card">
+                <span>خوش اومدی!</span>
+                <h2>به دنیای ماشین‌ها خوش اومدی</h2>
+                <p>ماشین بخر، بفروش و مجموعه خودت رو بساز.</p>
             </div>
 
-            <div class="stats">
-                <div class="stat-card">
-                    <span>خودروها</span>
-                    <strong>۰</strong>
-                </div>
-                <div class="stat-card">
-                    <span>معاملات</span>
-                    <strong>۰</strong>
-                </div>
-                <div class="stat-card">
-                    <span>رتبه</span>
-                    <strong>۱</strong>
-                </div>
+            <div class="section-title">
+                <h2>داشبورد</h2>
             </div>
 
-            <div class="section-heading">
-                <div>
-                    <span>YOUR WORLD</span>
-                    <h2>دسترسی سریع</h2>
+            <div class="dashboard-grid">
+                <div class="glass-card">
+                    <span>💰</span>
+                    <h3>موجودی</h3>
+                    <strong>$100,000</strong>
                 </div>
-            </div>
 
-            <div class="features">
-                <button class="feature-card" data-page="garage">
-                    <span class="feature-icon">🚘</span>
-                    <strong>گاراژ من</strong>
-                    <small>خودروهای شخصی</small>
-                </button>
-
-                <button class="feature-card" data-page="market">
-                    <span class="feature-icon">🌐</span>
-                    <strong>بازار خودرو</strong>
-                    <small>خرید و فروش</small>
-                </button>
-
-                <button class="feature-card" data-page="showroom">
-                    <span class="feature-icon">🏢</span>
-                    <strong>نمایشگاه من</strong>
-                    <small>کسب‌وکار تو</small>
-                </button>
-
-                <button class="feature-card" data-page="auction">
-                    <span class="feature-icon">🔨</span>
-                    <strong>مزایده</strong>
-                    <small>رقابت بر سر خودروها</small>
-                </button>
+                <div class="glass-card">
+                    <span>🚘</span>
+                    <h3>خودروهای من</h3>
+                    <strong>0</strong>
+                </div>
             </div>
         </section>
 
-        <section class="page" id="garage">
-            <div class="page-header">
-                <span>MY COLLECTION</span>
-                <h1>گاراژ من</h1>
-                <p>تمام خودروهایی که مالک آن‌ها هستی.</p>
+        <section id="garage" class="page">
+            <div class="section-title">
+                <h2>گاراژ من</h2>
             </div>
-
-            <div class="empty-state">
-                <div>🚘</div>
-                <h3>گاراژت هنوز خالیه!</h3>
-                <p>اولین ماشینت رو از بازار خریداری کن.</p>
-                <button class="gold-button" data-page="market">
-                    رفتن به بازار
-                </button>
+            <div class="glass-card">
+                <p>هنوز خودرویی در گاراژ نداری.</p>
             </div>
         </section>
 
-        <section class="page" id="market">
-            <div class="page-header">
-                <span>GLOBAL MARKET</span>
-                <h1>بازار خودرو</h1>
-                <p>خودروی موردنظرت رو پیدا کن.</p>
-            </div>
-
-            <div class="search-box">
-                <input type="search" placeholder="جستجوی برند یا مدل خودرو...">
-            </div>
-
-            <div class="empty-state">
-                <div>🌐</div>
-                <h3>بازار در انتظار معامله‌ست</h3>
-                <p>به‌زودی فهرست خودروهای قابل خرید اینجا نمایش داده می‌شه.</p>
+        <section id="market" class="page">
+            <div class="section-title">
+                <h2>بازار خودرو</h2>
+                <p>خودروهای موجود در کاتالوگ بازی</p>
             </div>
         </section>
 
-        <section class="page" id="showroom">
-            <div class="page-header">
-                <span>MY BUSINESS</span>
-                <h1>نمایشگاه من</h1>
-                <p>نمایشگاه اختصاصی خودت رو مدیریت کن.</p>
+        <section id="showroom" class="page">
+            <div class="section-title">
+                <h2>نمایشگاه من</h2>
             </div>
-
-            <div class="empty-state">
-                <div>🏢</div>
-                <h3>هنوز نمایشگاهی نداری</h3>
-                <p>اینجا مرکز کسب‌وکار خودرویی تو خواهد بود.</p>
+            <div class="glass-card">
+                <p>به‌زودی می‌تونی نمایشگاه خودت رو بسازی.</p>
             </div>
         </section>
 
-        <section class="page" id="auction">
-            <div class="page-header">
-                <span>LIVE AUCTIONS</span>
-                <h1>مزایده‌ها</h1>
-                <p>برای خودروهای خاص رقابت کن.</p>
+        <section id="auction" class="page">
+            <div class="section-title">
+                <h2>مزایده‌ها</h2>
             </div>
-
-            <div class="empty-state">
-                <div>🔨</div>
-                <h3>مزایده فعالی وجود نداره</h3>
-                <p>مزایده‌های خودرو در این قسمت نمایش داده می‌شن.</p>
+            <div class="glass-card">
+                <p>فعلاً مزایده‌ای ثبت نشده.</p>
             </div>
         </section>
 
-        <section class="page" id="profile">
-            <div class="page-header">
-                <span>PLAYER ACCOUNT</span>
-                <h1>پروفایل من</h1>
-                <p>اطلاعات حساب کاربری و پیشرفتت.</p>
+        <section id="profile" class="page">
+            <div class="section-title">
+                <h2>پروفایل</h2>
             </div>
-
-            <div class="empty-state">
-                <div>👤</div>
-                <h3>بازیکن جدید</h3>
-                <p>اطلاعات حساب تلگرامت بعداً اینجا نمایش داده می‌شه.</p>
+            <div class="glass-card">
+                <p>پروفایل بازیکن</p>
             </div>
         </section>
 
     </main>
 
-    <footer>CAR GAME · VERSION 0.6.0</footer>
+    <nav class="bottom-nav">
+
+        <button data-page="home" class="active">
+            <span>⌂</span>
+            <small>خانه</small>
+        </button>
+
+        <button data-page="garage">
+            <span>🚘</span>
+            <small>گاراژ</small>
+        </button>
+
+        <button data-page="market">
+            <span>🏪</span>
+            <small>بازار</small>
+        </button>
+
+        <button data-page="showroom">
+            <span>🏢</span>
+            <small>نمایشگاه</small>
+        </button>
+
+        <button data-page="auction">
+            <span>🔨</span>
+            <small>مزایده</small>
+        </button>
+
+        <button data-page="profile">
+            <span>👤</span>
+            <small>پروفایل</small>
+        </button>
+
+    </nav>
 
 </div>
-
-<nav class="bottom-nav">
-    <button class="active" data-page="home">
-        <span>⌂</span>
-        <small>خانه</small>
-    </button>
-
-    <button data-page="garage">
-        <span>🚘</span>
-        <small>گاراژ</small>
-    </button>
-
-    <button data-page="market">
-        <span>🌐</span>
-        <small>بازار</small>
-    </button>
-
-    <button data-page="auction">
-        <span>🔨</span>
-        <small>مزایده</small>
-    </button>
-
-    <button data-page="profile">
-        <span>👤</span>
-        <small>پروفایل</small>
-    </button>
-</nav>
-
-<script src="app.js?v=30"></script>
 
 </body>
 </html>
