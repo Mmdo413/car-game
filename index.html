@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#090b10">
     <title>CAR GAME</title>
 
-    <link rel="stylesheet" href="style.css?v=20">
+    <link rel="stylesheet" href="style.css?v=30">
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
@@ -18,13 +18,12 @@
         <div class="brand">CAR<span>GAME</span></div>
         <div class="wallet">
             <span>موجودی</span>
-            <strong>۰ میوپوینت</strong>
+            <strong>$ 0</strong>
         </div>
     </header>
 
     <main>
 
-        <!-- HOME -->
         <section class="page active" id="home">
             <div class="hero">
                 <div class="hero-glow"></div>
@@ -88,31 +87,34 @@
             </div>
         </section>
 
-        <!-- GARAGE -->
         <section class="page" id="garage">
             <div class="page-header">
                 <span>MY COLLECTION</span>
                 <h1>گاراژ من</h1>
                 <p>تمام خودروهایی که مالک آن‌ها هستی.</p>
             </div>
+
             <div class="empty-state">
                 <div>🚘</div>
                 <h3>گاراژت هنوز خالیه!</h3>
                 <p>اولین ماشینت رو از بازار خریداری کن.</p>
-                <button class="gold-button" data-page="market">رفتن به بازار</button>
+                <button class="gold-button" data-page="market">
+                    رفتن به بازار
+                </button>
             </div>
         </section>
 
-        <!-- MARKET -->
         <section class="page" id="market">
             <div class="page-header">
                 <span>GLOBAL MARKET</span>
                 <h1>بازار خودرو</h1>
                 <p>خودروی موردنظرت رو پیدا کن.</p>
             </div>
+
             <div class="search-box">
                 <input type="search" placeholder="جستجوی برند یا مدل خودرو...">
             </div>
+
             <div class="empty-state">
                 <div>🌐</div>
                 <h3>بازار در انتظار معامله‌ست</h3>
@@ -120,13 +122,13 @@
             </div>
         </section>
 
-        <!-- SHOWROOM -->
         <section class="page" id="showroom">
             <div class="page-header">
                 <span>MY BUSINESS</span>
                 <h1>نمایشگاه من</h1>
                 <p>نمایشگاه اختصاصی خودت رو مدیریت کن.</p>
             </div>
+
             <div class="empty-state">
                 <div>🏢</div>
                 <h3>هنوز نمایشگاهی نداری</h3>
@@ -134,13 +136,13 @@
             </div>
         </section>
 
-        <!-- AUCTION -->
         <section class="page" id="auction">
             <div class="page-header">
                 <span>LIVE AUCTIONS</span>
                 <h1>مزایده‌ها</h1>
                 <p>برای خودروهای خاص رقابت کن.</p>
             </div>
+
             <div class="empty-state">
                 <div>🔨</div>
                 <h3>مزایده فعالی وجود نداره</h3>
@@ -148,13 +150,13 @@
             </div>
         </section>
 
-        <!-- PROFILE -->
         <section class="page" id="profile">
             <div class="page-header">
                 <span>PLAYER ACCOUNT</span>
                 <h1>پروفایل من</h1>
                 <p>اطلاعات حساب کاربری و پیشرفتت.</p>
             </div>
+
             <div class="empty-state">
                 <div>👤</div>
                 <h3>بازیکن جدید</h3>
@@ -164,7 +166,7 @@
 
     </main>
 
-    <footer>CAR GAME · VERSION 0.5.0</footer>
+    <footer>CAR GAME · VERSION 0.6.0</footer>
 
 </div>
 
@@ -173,24 +175,29 @@
         <span>⌂</span>
         <small>خانه</small>
     </button>
+
     <button data-page="garage">
         <span>🚘</span>
         <small>گاراژ</small>
     </button>
+
     <button data-page="market">
         <span>🌐</span>
         <small>بازار</small>
     </button>
+
     <button data-page="auction">
         <span>🔨</span>
         <small>مزایده</small>
     </button>
+
     <button data-page="profile">
         <span>👤</span>
         <small>پروفایل</small>
     </button>
 </nav>
 
-<script src="app.js?v=20"></script>
+<script src="app.js?v=30"></script>
+
 </body>
 </html>
