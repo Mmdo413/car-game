@@ -5,45 +5,46 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#090b10">
-
     <title>CAR GAME</title>
 
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="./css/style.css">
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="./js/app.js" defer></script>
 </head>
-
 <body>
 
-    <div class="app-container">
+<div class="app-container">
 
-        <header class="topbar">
-            <div class="brand">
-                <span class="brand-icon">C</span>
-                <div>
-                    <h2>CAR GAME</h2>
-                    <small>VIRTUAL AUTOMOTIVE WORLD</small>
-                </div>
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">C</div>
+            <div>
+                <h2>CAR GAME</h2>
+                <small>VIRTUAL AUTOMOTIVE WORLD</small>
             </div>
+        </div>
 
-            <div class="wallet">
-                <span>💵</span>
-                <div>
-                    <small>موجودی شما</small>
-                    <strong id="wallet-balance">$ 0</strong>
-                </div>
+        <div class="wallet">
+            <span>💵</span>
+            <div>
+                <small>موجودی شما</small>
+                <strong id="wallet-balance">$ 0</strong>
             </div>
-        </header>
+        </div>
+    </header>
 
-        <main>
+    <main>
+
+        <section id="home-page">
 
             <section class="hero">
                 <div class="hero-content">
                     <span class="eyebrow">WELCOME TO CAR GAME</span>
                     <h1>دنیای خرید و فروش<br>خودرو منتظر توست.</h1>
                     <p>خودروهای خاص پیدا کن، معامله کن و امپراتوری خودت رو بساز.</p>
-                    <button class="primary-button" onclick="openPage('market')">
-                        ورود به بازار
-                        <span>←</span>
+
+                    <button class="primary-button" data-page="market">
+                        ورود به بازار ←
                     </button>
                 </div>
 
@@ -59,60 +60,63 @@
 
             <section class="menu-grid">
 
-                <button class="menu-card" onclick="openPage('garage')">
+                <button class="menu-card" data-page="garage">
                     <span class="menu-icon">🚘</span>
                     <strong>گاراژ من</strong>
                     <small>خودروهای من</small>
                 </button>
 
-                <button class="menu-card" onclick="openPage('market')">
+                <button class="menu-card" data-page="market">
                     <span class="menu-icon">🌐</span>
                     <strong>بازار خودرو</strong>
                     <small>خرید و فروش</small>
                 </button>
 
-                <button class="menu-card" onclick="openPage('showroom')">
+                <button class="menu-card" data-page="showroom">
                     <span class="menu-icon">🏢</span>
                     <strong>نمایشگاه من</strong>
                     <small>مدیریت نمایشگاه</small>
                 </button>
 
-                <button class="menu-card" onclick="openPage('auction')">
+                <button class="menu-card" data-page="auction">
                     <span class="menu-icon">🔨</span>
                     <strong>مزایده</strong>
                     <small>پیشنهاد قیمت</small>
                 </button>
 
-                <button class="menu-card" onclick="openPage('profile')">
+                <button class="menu-card" data-page="profile">
                     <span class="menu-icon">👤</span>
                     <strong>پروفایل</strong>
                     <small>حساب کاربری</small>
                 </button>
 
-                <button class="menu-card" onclick="openPage('bank')">
+                <button class="menu-card" data-page="bank">
                     <span class="menu-icon">🏦</span>
                     <strong>بانک</strong>
                     <small>مدیریت دارایی</small>
                 </button>
 
             </section>
+        </section>
 
-            <section id="sub-page" class="sub-page" hidden>
-                <button class="back-button" onclick="goHome()">← بازگشت</button>
+        <section id="sub-page" hidden>
+            <button id="back-button" class="back-button">← بازگشت</button>
+            <div class="page-panel">
+                <div id="page-icon" class="page-icon">🚘</div>
                 <h1 id="page-title"></h1>
                 <p id="page-description"></p>
-            </section>
+                <div class="coming-soon">این بخش در حال توسعه است.</div>
+            </div>
+        </section>
 
-        </main>
+    </main>
 
-        <footer>
-            <span>CAR GAME</span>
-            <small>BUILD YOUR AUTOMOTIVE EMPIRE</small>
-        </footer>
+    <footer>
+        <span>CAR GAME</span>
+        <small>BUILD YOUR AUTOMOTIVE EMPIRE</small>
+    </footer>
 
-    </div>
-
-    <script src="js/app.js"></script>
+</div>
 
 </body>
 </html>
