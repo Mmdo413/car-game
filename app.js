@@ -17,10 +17,8 @@ function showPage(pageName) {
 
     if (selectedPage) {
         selectedPage.classList.add("active");
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
+    } else {
+        return;
     }
 
     document.querySelectorAll(".bottom-nav button").forEach(button => {
@@ -30,13 +28,22 @@ function showPage(pageName) {
         );
     });
 
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
     if (tg) {
         tg.HapticFeedback?.selectionChanged();
     }
 }
 
-document.querySelectorAll("[data-page]").forEach(button => {
-    button.addEventListener("click", () => {
-        showPage(button.dataset.page);
+document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll("[data-page]").forEach(button => {
+        button.addEventListener("click", () => {
+            showPage(button.dataset.page);
+        });
     });
+
+    showPage("home");
 });
