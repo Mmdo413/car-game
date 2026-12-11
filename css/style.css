@@ -30,10 +30,9 @@ body {
     font-family: 'Vazirmatn', Tahoma, sans-serif;
 }
 
-button {
+button, input, select {
     font: inherit;
     cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
 }
 
 .app-container {
@@ -111,7 +110,6 @@ button {
     border: 1px solid rgba(255,255,255,.12);
     border-radius: 25px;
     background: linear-gradient(110deg, #14171f, #272a31);
-    box-shadow: 0 20px 60px rgba(0,0,0,.25);
     margin-bottom: 35px;
 }
 
@@ -257,6 +255,129 @@ button {
     font-size: 12px;
 }
 
+/* MARKET */
+
+.market-heading {
+    margin-bottom: 22px;
+}
+
+.market-heading small {
+    color: var(--accent);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.market-heading h1 {
+    font-size: 27px;
+    margin: 8px 0;
+}
+
+.market-heading p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.market-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.market-toolbar input,
+.market-toolbar select {
+    width: 100%;
+    padding: 14px;
+    border-radius: 13px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.05);
+    color: white;
+    outline: none;
+    font-size: 12px;
+}
+
+.market-toolbar input:focus,
+.market-toolbar select:focus {
+    border-color: var(--accent);
+}
+
+.market-toolbar input::placeholder {
+    color: #777d8a;
+}
+
+.market-toolbar select option {
+    background: #171a22;
+    color: white;
+}
+
+.market-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.car-card {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    background: linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.025));
+}
+
+.car-image {
+    height: 115px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #202631, #11151d);
+    font-size: 42px;
+}
+
+.car-info {
+    padding: 12px;
+}
+
+.car-brand {
+    color: var(--accent);
+    font-size: 9px;
+}
+
+.car-info h3 {
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+.car-year {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.car-price {
+    display: block;
+    margin-top: 12px;
+    font-size: 13px;
+    color: #e5c88f;
+    direction: ltr;
+    text-align: right;
+}
+
+.car-button {
+    width: 100%;
+    margin-top: 12px;
+    padding: 9px;
+    border: 1px solid rgba(200,169,110,.35);
+    border-radius: 10px;
+    color: var(--accent);
+    background: rgba(200,169,110,.08);
+    font-size: 11px;
+}
+
+.empty-market {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--muted);
+    padding: 30px 10px;
+    font-size: 13px;
+}
+
 footer {
     display: flex;
     flex-direction: column;
@@ -284,5 +405,9 @@ footer small {
 
     .menu-card {
         padding: 13px;
+    }
+
+    .market-grid {
+        grid-template-columns: 1fr;
     }
 }
