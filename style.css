@@ -1,0 +1,87 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #101114;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px;
+}
+
+.brand {
+    font-size: 23px;
+    font-weight: 900;
+}
+
+.brand span {
+    color: #a7a9b0;
+}
+
+.wallet {
+    background: #202126;
+    border: 1px solid #34363c;
+    padding: 10px 15px;
+    border-radius: 12px;
+}
+
+main {
+    padding: 15px 20px;
+    max-width: 600px;
+    margin: auto;
+}
+
+.welcome {
+    padding: 35px 20px;
+    background: linear-gradient(135deg, #24262d, #17181d);
+    border: 1px solid #34363c;
+    border-radius: 22px;
+    margin-bottom: 25px;
+}
+
+.welcome p, .subtitle {
+    color: #a7a9b0;
+    font-size: 14px;
+}
+
+.welcome h1 {
+    font-size: 29px;
+    margin: 14px 0;
+}
+
+.menu {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.menu button {
+    background: #202126;
+    border: 1px solid #34363c;
+    color: white;
+    padding: 24px 10px;
+    border-radius: 16px;
+    font-size: 15px;
+}
+
+.menu button:last-child {
+    grid-column: span 2;
+}
+
+footer {
+    text-align: center;
+    color: #656770;
+    font-size: 11px;
+    margin-top: 40px;
+    padding: 15px;
+}
