@@ -11,154 +11,100 @@ if (tg) {
 const pages = {
     garage: {
         title: "🚘 گاراژ من",
-        description: "اینجا خودروهای شخصی و دارایی‌های تو نمایش داده می‌شوند."
-    },
-    market: {
-        title: "🌐 بازار خودرو",
-        description: "بازار خودرو"
+        description: "خودروهای شخصی تو در این قسمت نمایش داده می‌شوند."
     },
     showroom: {
         title: "🏢 نمایشگاه من",
-        description: "خودروهایت را برای فروش در نمایشگاه شخصی مدیریت کن."
+        description: "مدیریت خودروهای آماده فروش."
     },
     auction: {
         title: "🔨 مزایده",
-        description: "در مزایده‌ها شرکت کن و برای خودروها پیشنهاد قیمت بده."
+        description: "در مزایده‌های خودرو شرکت کن."
     },
     profile: {
         title: "👤 پروفایل",
-        description: "اطلاعات حساب، سطح و آمار فعالیت تو."
+        description: "اطلاعات حساب و آمار فعالیت تو."
     },
     bank: {
         title: "🏦 بانک",
-        description: "مدیریت موجودی و دارایی‌های مالی بازی."
+        description: "مدیریت دارایی‌های مالی بازی."
     }
 };
 
-// خودروهای نمونه
-// قیمت‌ها صرفاً نمایشی هستند و قیمت واقعی بازار نیستند.
-
 const cars = [
-    {
-        brand: "Toyota",
-        name: "Land Cruiser 300",
-        year: 2026,
-        category: "suv",
-        price: 180000,
-        icon: "🚙"
-    },
-    {
-        brand: "Mercedes-Benz",
-        name: "S-Class",
-        year: 2025,
-        category: "luxury",
-        price: 150000,
-        icon: "🚘"
-    },
-    {
-        brand: "Nissan",
-        name: "Patrol",
-        year: 2026,
-        category: "suv",
-        price: 130000,
-        icon: "🚙"
-    },
-    {
-        brand: "Porsche",
-        name: "911 Carrera",
-        year: 2025,
-        category: "sport",
-        price: 140000,
-        icon: "🏎️"
-    },
-    {
-        brand: "BMW",
-        name: "M5",
-        year: 2025,
-        category: "sport",
-        price: 125000,
-        icon: "🏎️"
-    },
-    {
-        brand: "Cadillac",
-        name: "Escalade",
-        year: 2026,
-        category: "luxury",
-        price: 160000,
-        icon: "🚙"
-    }
+    { brand: "Toyota", name: "Land Cruiser 300", year: 2026, category: "suv", price: 180000, icon: "🚙" },
+    { brand: "Mercedes-Benz", name: "S-Class", year: 2025, category: "luxury", price: 150000, icon: "🚘" },
+    { brand: "Nissan", name: "Patrol", year: 2026, category: "suv", price: 130000, icon: "🚙" },
+    { brand: "Porsche", name: "911 Carrera", year: 2025, category: "sport", price: 140000, icon: "🏎️" },
+    { brand: "BMW", name: "M5", year: 2025, category: "sport", price: 125000, icon: "🏎️" },
+    { brand: "Cadillac", name: "Escalade", year: 2026, category: "luxury", price: 160000, icon: "🚙" }
 ];
 
+const $ = id => document.getElementById(id);
+
 function openPage(pageName) {
-    const page = pages[pageName];
-
-    if (!page) return;
-
-    document.getElementById("home-page").hidden = true;
-    document.getElementById("sub-page").hidden = false;
-
-    const marketPage = document.getElementById("market-page");
-    const normalPage = document.getElementById("normal-page");
+    $("home-page").style.display = "none";
+    $("sub-page").style.display = "block";
 
     if (pageName === "market") {
-        marketPage.hidden = false;
-        normalPage.hidden = true;
+        $("market-page").style.display = "block";
+        $("normal-page").style.display = "none";
         renderCars();
     } else {
-        marketPage.hidden = true;
-        normalPage.hidden = false;
+        const page = pages[pageName];
 
-        document.getElementById("page-title").textContent = page.title;
-        document.getElementById("page-description").textContent = page.description;
+        if (!page) return;
+
+        $("market-page").style.display = "none";
+        $("normal-page").style.display = "block";
+        $("page-title").textContent = page.title;
+        $("page-description").textContent = page.description;
     }
 
     window.scrollTo({ top: 0, behavior: "smooth" });
-
     tg?.HapticFeedback?.impactOccurred("light");
 }
 
 function goHome() {
-    document.getElementById("sub-page").hidden = true;
-    document.getElementById("home-page").hidden = false;
+    $("sub-page").style.display = "none";
+    $("home-page").style.display = "block";
 
     window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function renderCars() {
-    const list = document.getElementById("market-list");
-    const search = document.getElementById("car-search").value.trim().toLowerCase();
-    const filter = document.getElementById("car-filter").value;
+    const list = $("market-list");
 
-    const filteredCars = cars.filter(car => {
+    const search = $("car-search").value.trim().toLowerCase();
+    const filter = $("car-filter").value;
+
+    const filtered = cars.filter(car => {
         const matchesSearch =
-            car.name.toLowerCase().includes(search) ||
             car.brand.toLowerCase().includes(search) ||
+            car.name.toLowerCase().includes(search) ||
             String(car.year).includes(search);
 
-        const matchesCategory =
+        const matchesFilter =
             filter === "all" || car.category === filter;
 
-        return matchesSearch && matchesCategory;
+        return matchesSearch && matchesFilter;
     });
 
-    if (filteredCars.length === 0) {
+    if (filtered.length === 0) {
         list.innerHTML = '<div class="empty-market">خودرویی پیدا نشد.</div>';
         return;
     }
 
-    list.innerHTML = filteredCars.map((car, index) => `
+    list.innerHTML = filtered.map(car => `
         <article class="car-card">
             <div class="car-image">${car.icon}</div>
-
             <div class="car-info">
                 <span class="car-brand">${car.brand}</span>
                 <h3>${car.name}</h3>
                 <span class="car-year">مدل ${car.year}</span>
-
                 <strong class="car-price">
                     $ ${car.price.toLocaleString("en-US")}
                 </strong>
-
                 <button class="car-button" data-car-index="${cars.indexOf(car)}">
                     مشاهده خودرو
                 </button>
@@ -176,30 +122,32 @@ function showCarDetails(index) {
         `${car.brand} ${car.name}\n` +
         `مدل: ${car.year}\n` +
         `قیمت نمایشی: $${car.price.toLocaleString("en-US")}\n\n` +
-        "این خودرو فعلاً نمونه نمایشی است."
+        "این خودرو فعلاً نمونه آزمایشی است."
     );
 }
 
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", () => {
 
     document.querySelectorAll("[data-page]").forEach(button => {
-        button.addEventListener("click", function () {
-            openPage(this.dataset.page);
+        button.addEventListener("click", () => {
+            openPage(button.dataset.page);
         });
     });
 
-    document.getElementById("back-button").addEventListener("click", goHome);
+    $("back-button").addEventListener("click", goHome);
 
-    document.getElementById("car-search").addEventListener("input", renderCars);
+    $("car-search").addEventListener("input", renderCars);
 
-    document.getElementById("car-filter").addEventListener("change", renderCars);
+    $("car-filter").addEventListener("change", renderCars);
 
-    document.getElementById("market-list").addEventListener("click", function (event) {
+    $("market-list").addEventListener("click", event => {
         const button = event.target.closest("[data-car-index]");
 
-        if (!button) return;
-
-        showCarDetails(Number(button.dataset.carIndex));
+        if (button) {
+            showCarDetails(Number(button.dataset.carIndex));
+        }
     });
 
+    $("home-page").style.display = "block";
+    $("sub-page").style.display = "none";
 });
