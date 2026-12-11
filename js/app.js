@@ -1,4 +1,6 @@
 
+"use strict";
+
 const tg = window.Telegram?.WebApp;
 
 if (tg) {
@@ -8,50 +10,46 @@ if (tg) {
 
 const pages = {
     garage: {
-        title: "🚘 گاراژ من",
-        description: "اینجا خودروهای شخصی تو نمایش داده می‌شوند."
+        icon: "🚘",
+        title: "گاراژ من",
+        description: "خودروهای شخصی و دارایی‌های تو در این قسمت نمایش داده می‌شوند."
     },
     market: {
-        title: "🌐 بازار خودرو",
-        description: "اینجا می‌توانی خودروهای موجود در بازار را ببینی."
+        icon: "🌐",
+        title: "بازار خودرو",
+        description: "خودروهای موجود در بازار جهانی را بررسی و معامله کن."
     },
     showroom: {
-        title: "🏢 نمایشگاه من",
-        description: "اینجا نمایشگاه شخصی خودت را مدیریت می‌کنی."
+        icon: "🏢",
+        title: "نمایشگاه من",
+        description: "نمایشگاه شخصی و خودروهای آماده فروش خودت را مدیریت کن."
     },
     auction: {
-        title: "🔨 مزایده",
-        description: "اینجا مزایده‌های فعال خودرو نمایش داده می‌شوند."
+        icon: "🔨",
+        title: "مزایده",
+        description: "در مزایده‌های فعال شرکت کن و پیشنهاد قیمت بده."
     },
     profile: {
-        title: "👤 پروفایل",
-        description: "اطلاعات حساب و آمار بازیکن."
+        icon: "👤",
+        title: "پروفایل",
+        description: "اطلاعات حساب و آمار فعالیت بازیکن."
     },
     bank: {
-        title: "🏦 بانک",
-        description: "مدیریت دارایی و موجودی حساب."
+        icon: "🏦",
+        title: "بانک",
+        description: "مدیریت دارایی و موجودی حساب بازی."
     }
 };
 
-function openPage(pageName) {
-    const page = pages[pageName];
+function openPage(name) {
+    const page = pages[name];
 
-    if (!page) {
-        console.error("Page not found:", pageName);
-        return;
-    }
+    if (!page) return;
 
-    const home = document.getElementById("home-page");
-    const subPage = document.getElementById("sub-page");
+    document.getElementById("home-page").hidden = true;
+    document.getElementById("sub-page").hidden = false;
 
-    if (!home || !subPage) {
-        console.error("Page elements not found");
-        return;
-    }
-
-    home.hidden = true;
-    subPage.hidden = false;
-
+    document.getElementById("page-icon").textContent = page.icon;
     document.getElementById("page-title").textContent = page.title;
     document.getElementById("page-description").textContent = page.description;
 
@@ -68,3 +66,15 @@ function goHome() {
 
     window.scrollTo({ top: 0, behavior: "smooth" });
 }
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    document.querySelectorAll("[data-page]").forEach(function (button) {
+        button.addEventListener("click", function () {
+            openPage(this.dataset.page);
+        });
+    });
+
+    document.getElementById("back-button").addEventListener("click", goHome);
+
+});
