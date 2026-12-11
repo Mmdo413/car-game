@@ -3,8 +3,8 @@
 
 :root {
     --bg: #090b10;
-    --panel: rgba(255,255,255,0.055);
-    --border: rgba(255,255,255,0.09);
+    --panel: rgba(255,255,255,.055);
+    --border: rgba(255,255,255,.09);
     --text: #f5f6fa;
     --muted: #9298a7;
     --accent: #c8a96e;
@@ -33,6 +33,7 @@ body {
 button {
     font: inherit;
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .app-container {
@@ -42,8 +43,6 @@ button {
     margin: auto;
     padding: 20px;
 }
-
-/* HEADER */
 
 .topbar {
     display: flex;
@@ -73,14 +72,12 @@ button {
 
 .brand h2 {
     font-size: 16px;
-    letter-spacing: 1px;
 }
 
 .brand small {
     display: block;
     font-size: 8px;
     color: var(--muted);
-    letter-spacing: 1px;
 }
 
 .wallet {
@@ -91,7 +88,6 @@ button {
     background: var(--panel);
     border: 1px solid var(--border);
     border-radius: 14px;
-    backdrop-filter: blur(15px);
 }
 
 .wallet small {
@@ -103,10 +99,7 @@ button {
 .wallet strong {
     font-size: 13px;
     direction: ltr;
-    display: block;
 }
-
-/* HERO */
 
 .hero {
     position: relative;
@@ -117,8 +110,7 @@ button {
     padding: 28px 23px;
     border: 1px solid rgba(255,255,255,.12);
     border-radius: 25px;
-    background:
-        linear-gradient(110deg, rgba(20,23,31,.96), rgba(39,42,49,.86));
+    background: linear-gradient(110deg, #14171f, #272a31);
     box-shadow: 0 20px 60px rgba(0,0,0,.25);
     margin-bottom: 35px;
 }
@@ -140,14 +132,12 @@ button {
     font-size: clamp(24px, 6vw, 32px);
     line-height: 1.65;
     margin: 12px 0;
-    font-weight: 800;
 }
 
 .hero p {
     color: #aeb3c0;
     font-size: 12px;
     line-height: 2;
-    max-width: 330px;
 }
 
 .hero-decoration {
@@ -157,8 +147,6 @@ button {
     font-size: 150px;
     font-weight: 900;
     color: rgba(255,255,255,.035);
-    direction: ltr;
-    pointer-events: none;
 }
 
 .primary-button {
@@ -170,19 +158,9 @@ button {
     background: linear-gradient(135deg, #e0c58e, #ad8b51);
     font-size: 12px;
     font-weight: 800;
-    transition: .2s;
 }
-
-.primary-button:active {
-    transform: scale(.96);
-}
-
-/* SECTION */
 
 .section-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
     margin-bottom: 17px;
 }
 
@@ -196,8 +174,6 @@ button {
     font-size: 19px;
     margin-top: 4px;
 }
-
-/* MENU */
 
 .menu-grid {
     display: grid;
@@ -213,13 +189,11 @@ button {
     background: linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.025));
     border: 1px solid var(--border);
     border-radius: 19px;
-    backdrop-filter: blur(18px);
-    transition: transform .2s, border-color .2s, background .2s;
+    transition: .2s;
 }
 
 .menu-card:active {
     transform: scale(.96);
-    background: rgba(200,169,110,.12);
     border-color: var(--accent);
 }
 
@@ -241,37 +215,47 @@ button {
     font-size: 10px;
 }
 
-/* SUB PAGE */
+.back-button {
+    padding: 11px 17px;
+    color: white;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
 
-.sub-page {
-    padding: 22px;
+.page-panel {
+    padding: 25px;
     border: 1px solid var(--border);
     background: var(--panel);
     border-radius: 20px;
-    margin-top: 20px;
+    min-height: 220px;
 }
 
-.back-button {
-    padding: 10px 15px;
-    color: var(--text);
-    background: rgba(255,255,255,.08);
-    border: 1px solid var(--border);
-    border-radius: 11px;
-    margin-bottom: 25px;
-}
-
-.sub-page h1 {
-    font-size: 23px;
+.page-icon {
+    font-size: 35px;
     margin-bottom: 15px;
 }
 
-.sub-page p {
+.page-panel h1 {
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.page-panel p {
     color: var(--muted);
     font-size: 13px;
     line-height: 2.2;
 }
 
-/* FOOTER */
+.coming-soon {
+    margin-top: 25px;
+    padding: 13px;
+    border-radius: 12px;
+    background: rgba(200,169,110,.08);
+    color: var(--accent);
+    font-size: 12px;
+}
 
 footer {
     display: flex;
@@ -291,16 +275,11 @@ footer span {
 
 footer small {
     font-size: 8px;
-    letter-spacing: 1px;
 }
 
 @media (max-width: 360px) {
     .app-container {
         padding: 14px;
-    }
-
-    .wallet {
-        padding: 7px 9px;
     }
 
     .menu-card {
