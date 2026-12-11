@@ -6,52 +6,37 @@ if (tg) {
     tg.expand();
 }
 
-const toast = document.getElementById("toast");
+function showPage(pageName) {
+    const pages = document.querySelectorAll(".page");
 
-let toastTimer;
+    pages.forEach(page => {
+        page.classList.remove("active");
+    });
 
-function showToast(message) {
-    toast.textContent = message;
-    toast.classList.add("show");
+    const selectedPage = document.getElementById(pageName);
 
-    clearTimeout(toastTimer);
+    if (selectedPage) {
+        selectedPage.classList.add("active");
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
 
-    toastTimer = setTimeout(() => {
-        toast.classList.remove("show");
-    }, 2200);
+    document.querySelectorAll(".bottom-nav button").forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.page === pageName
+        );
+    });
+
+    if (tg) {
+        tg.HapticFeedback?.selectionChanged();
+    }
 }
 
 document.querySelectorAll("[data-page]").forEach(button => {
     button.addEventListener("click", () => {
-        const page = button.dataset.page;
-
-        document.querySelectorAll(".bottom-nav button").forEach(nav => {
-            nav.classList.toggle(
-                "active",
-                nav.dataset.page === page
-            );
-        });
-
-        const names = {
-            home: "صفحه اصلی",
-            garage: "گاراژ",
-            market: "بازار جهانی",
-            showroom: "نمایشگاه",
-            auction: "مزایده‌ها",
-            profile: "پروفایل"
-        };
-
-        if (page === "home") {
-            window.scrollTo({
-                top: 0,
-                behavior: "smooth"
-            });
-        } else {
-            showToast(names[page] + " به‌زودی فعال می‌شود");
-        }
-
-        if (tg) {
-            tg.HapticFeedback?.selectionChanged();
-        }
+        showPage(button.dataset.page);
     });
 });
