@@ -9,52 +9,55 @@ if (tg) {
 const pages = {
     garage: {
         title: "🚘 گاراژ من",
-        description: "اینجا خودروهای شخصی و دارایی‌های تو نمایش داده می‌شوند."
+        description: "اینجا خودروهای شخصی تو نمایش داده می‌شوند."
     },
-
     market: {
         title: "🌐 بازار خودرو",
-        description: "اینجا می‌توانی خودروهای موجود در بازار جهانی را بررسی کنی."
+        description: "اینجا می‌توانی خودروهای موجود در بازار را ببینی."
     },
-
     showroom: {
         title: "🏢 نمایشگاه من",
-        description: "خودروهایت را برای فروش در نمایشگاه شخصی مدیریت کن."
+        description: "اینجا نمایشگاه شخصی خودت را مدیریت می‌کنی."
     },
-
     auction: {
         title: "🔨 مزایده",
-        description: "در مزایده‌ها شرکت کن و برای خودروها پیشنهاد قیمت بده."
+        description: "اینجا مزایده‌های فعال خودرو نمایش داده می‌شوند."
     },
-
     profile: {
         title: "👤 پروفایل",
-        description: "اطلاعات حساب، سطح و آمار فعالیت تو."
+        description: "اطلاعات حساب و آمار بازیکن."
     },
-
     bank: {
         title: "🏦 بانک",
-        description: "مدیریت موجودی و دارایی‌های مالی بازی."
+        description: "مدیریت دارایی و موجودی حساب."
     }
 };
 
 function openPage(pageName) {
     const page = pages[pageName];
 
-    if (!page) return;
+    if (!page) {
+        console.error("Page not found:", pageName);
+        return;
+    }
 
-    document.getElementById("home-page").hidden = true;
-    document.getElementById("sub-page").hidden = false;
+    const home = document.getElementById("home-page");
+    const subPage = document.getElementById("sub-page");
+
+    if (!home || !subPage) {
+        console.error("Page elements not found");
+        return;
+    }
+
+    home.hidden = true;
+    subPage.hidden = false;
 
     document.getElementById("page-title").textContent = page.title;
     document.getElementById("page-description").textContent = page.description;
 
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
 
-    if (tg) {
+    if (tg?.HapticFeedback) {
         tg.HapticFeedback.impactOccurred("light");
     }
 }
@@ -63,8 +66,5 @@ function goHome() {
     document.getElementById("sub-page").hidden = true;
     document.getElementById("home-page").hidden = false;
 
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
 }
